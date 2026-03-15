@@ -1,0 +1,309 @@
+
+<html>
+	<head>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+	</head>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--red:#d93026;--dark:#111318;--mid:#4a4f5a;--light:#f6f6f4;--white:#fff;--border:#e4e4e0}
+  body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--dark);overflow-x:hidden}
+
+  nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:0 2.5rem;display:flex;align-items:center;justify-content:space-between;height:58px}
+  .nav-logo{font-family:'Playfair Display',serif;font-weight:800;font-size:1.2rem;color:var(--dark);letter-spacing:0.5px}
+  .nav-logo span{color:var(--red)}
+  .nav-links{display:flex;gap:2rem}
+  .nav-links a{font-size:13px;font-weight:500;color:var(--mid);text-decoration:none;letter-spacing:0.6px;text-transform:uppercase;transition:color 0.2s}
+  .nav-links a:hover{color:var(--red)}
+
+  .hero{display:grid;grid-template-columns:1fr 1fr;min-height:88vh;max-width:1200px;margin:0 auto;padding:4rem 2.5rem;align-items:center;gap:3rem}
+  .hero-tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--red);border:1.5px solid var(--red);padding:5px 14px;border-radius:100px;margin-bottom:1.4rem}
+  .hero-name{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(3rem,5vw,4.4rem);line-height:1.05;letter-spacing:-0.5px;color:var(--dark)}
+  .hero-name .accent{color:var(--red)}
+  .hero-title{font-size:1rem;font-weight:500;color:var(--mid);margin:1.1rem 0 1.4rem;line-height:1.6;letter-spacing:0.2px}
+  .hero-desc{font-size:0.95rem;color:#6b7280;line-height:1.85;max-width:480px;font-weight:400}
+  .hero-ctas{display:flex;gap:12px;margin-top:2rem;flex-wrap:wrap}
+  .btn-primary{background:var(--red);color:#fff;padding:12px 26px;border-radius:6px;font-size:13px;font-weight:600;text-decoration:none;transition:all 0.2s;letter-spacing:0.5px;text-transform:uppercase}
+  .btn-primary:hover{background:#b8251c;transform:translateY(-1px)}
+  .btn-outline{border:1.5px solid var(--dark);color:var(--dark);padding:11px 26px;border-radius:6px;font-size:13px;font-weight:600;text-decoration:none;transition:all 0.2s;letter-spacing:0.5px;text-transform:uppercase}
+  .btn-outline:hover{background:var(--dark);color:#fff}
+  .hero-stats{display:flex;gap:2.5rem;margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border)}
+  .stat-num{font-family:'Playfair Display',serif;font-weight:700;font-size:2.2rem;color:var(--dark);line-height:1}
+  .stat-label{font-size:11px;color:#9ca3af;font-weight:500;letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+
+  .hero-visual{position:relative;display:flex;align-items:center;justify-content:center}
+  .avatar-ring{width:280px;height:280px;border-radius:50%;border:2px solid var(--red);display:flex;align-items:center;justify-content:center;position:relative;margin:0 auto}
+  .avatar-ring::before{content:'';position:absolute;inset:-12px;border-radius:50%;border:1px dashed #ddd;animation:spin 20s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .avatar-inner{width:240px;height:240px;border-radius:50%;background:#fdf2f2;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:800;font-size:4rem;color:var(--red)}
+  .float-badge{position:absolute;background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px 14px;font-size:12px;font-weight:600;color:var(--dark);box-shadow:0 4px 16px rgba(0,0,0,0.07);letter-spacing:0.3px}
+  .badge-aws{top:10px;right:-10px;display:flex;align-items:center;gap:6px}
+  .badge-java{bottom:20px;left:-20px;display:flex;align-items:center;gap:6px}
+  .badge-angular{bottom:200px;left:-20px;display:flex;align-items:center;gap:6px}
+  .badge-dot{width:7px;height:7px;border-radius:50%;background:var(--red)}
+
+  section{padding:5rem 2.5rem;max-width:1200px;margin:0 auto}
+  .section-header{margin-bottom:3rem}
+  .section-label{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+  .section-title{font-family:'Playfair Display',serif;font-weight:800;font-size:2.4rem;letter-spacing:-0.5px;color:var(--dark);line-height:1.1}
+  .divider{width:40px;height:2.5px;background:var(--red);margin-top:14px;border-radius:2px}
+
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
+  .skill-card{background:var(--light);border-radius:14px;padding:1.6rem;border:1px solid var(--border);transition:all 0.25s}
+  .skill-card:hover{border-color:var(--red);transform:translateY(-3px);box-shadow:0 8px 24px rgba(217,48,38,0.07)}
+  .skill-card-icon{font-size:1.4rem;margin-bottom:14px}
+  .skill-card-title{font-family:'Playfair Display',serif;font-weight:700;font-size:1.05rem;margin-bottom:14px;color:var(--dark)}
+  .skill-tags{display:flex;flex-wrap:wrap;gap:6px}
+  .skill-tag{font-size:11px;font-weight:500;background:#fff;border:1px solid var(--border);color:var(--mid);padding:4px 11px;border-radius:100px;letter-spacing:0.2px}
+
+  .timeline{position:relative;padding-left:2rem}
+  .timeline::before{content:'';position:absolute;left:0;top:8px;bottom:0;width:1.5px;background:linear-gradient(to bottom,var(--red),transparent)}
+  .exp-item{position:relative;margin-bottom:2.5rem}
+  .exp-item::before{content:'';position:absolute;left:-2.4rem;top:6px;width:11px;height:11px;border-radius:50%;background:var(--red);border:3px solid #fff;box-shadow:0 0 0 1.5px var(--red)}
+  .exp-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+  .exp-role{font-family:'Playfair Display',serif;font-weight:700;font-size:1.05rem;color:var(--dark)}
+  .exp-company{font-weight:500;color:var(--red);font-size:0.9rem;margin-top:2px;letter-spacing:0.2px}
+  .exp-date{font-size:11px;font-weight:600;background:#fdf2f2;color:var(--red);padding:4px 12px;border-radius:100px;border:1px solid #f5c0bc;white-space:nowrap;letter-spacing:0.3px;text-transform:uppercase}
+  .exp-desc{font-size:14px;color:#6b7280;line-height:1.75;margin:8px 0;font-weight:400}
+  .tech-stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .tech-tag{font-size:11px;font-weight:500;background:var(--dark);color:#fff;padding:3px 11px;border-radius:100px;letter-spacing:0.3px}
+
+  .cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem}
+  .cert-card{border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.5rem;display:flex;align-items:center;gap:16px;transition:all 0.2s}
+  .cert-card:hover{border-color:var(--red);background:#fffbfb}
+  .cert-icon{width:44px;height:44px;border-radius:10px;background:#fdf2f2;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+  .cert-name{font-weight:600;font-size:14px;color:var(--dark);line-height:1.4;letter-spacing:0.1px}
+  .cert-issuer{font-size:12px;color:#9ca3af;margin-top:3px;font-weight:400}
+
+  .contact-section{background:var(--dark);border-radius:20px;padding:4rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+  .contact-headline{font-family:'Playfair Display',serif;font-weight:800;font-size:2.6rem;color:#fff;letter-spacing:-0.5px;line-height:1.1}
+  .contact-headline span{color:var(--red)}
+  .contact-sub{color:#9ca3af;font-size:0.95rem;margin-top:1rem;line-height:1.8;font-weight:400}
+  .contact-items{display:flex;flex-direction:column;gap:1rem}
+  .contact-item{display:flex;align-items:center;gap:14px;padding:1rem 1.2rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;text-decoration:none;transition:all 0.2s}
+  .contact-item:hover{background:rgba(217,48,38,0.1);border-color:var(--red)}
+  .contact-item-icon{width:36px;height:36px;background:var(--red);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:1rem;color:#fff;flex-shrink:0}
+  .contact-item-label{font-size:10px;color:#6b7280;font-weight:600;letter-spacing:1.5px;text-transform:uppercase}
+  .contact-item-value{font-size:14px;color:#fff;font-weight:500;margin-top:2px}
+
+  footer{text-align:center;padding:2rem;font-size:13px;color:#aaa;border-top:1px solid var(--border);font-weight:400;letter-spacing:0.3px}
+  .fade-up{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease}
+  .fade-up.visible{opacity:1;transform:none}
+
+  /* PROJECTS */
+  .projects-grid{display:grid;grid-template-columns:1fr;gap:2rem}
+  .proj-card{border:1px solid var(--border);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:1fr 2fr;transition:all 0.3s}
+  .proj-card:hover{box-shadow:0 12px 40px rgba(217,48,38,0.09);border-color:#f5b0ab;transform:translateY(-2px)}
+  .proj-card:nth-child(even){grid-template-columns:2fr 1fr}
+  .proj-card:nth-child(even) .proj-visual{order:2}
+  .proj-card:nth-child(even) .proj-body{order:1}
+  .proj-visual{background:var(--light);display:flex;align-items:center;justify-content:center;padding:2.5rem;position:relative;min-height:200px}
+  .proj-visual-inner{text-align:center}
+  .proj-emoji{font-size:3.5rem;display:block;margin-bottom:10px}
+  .proj-domain{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--red)}
+  .proj-body{padding:2.5rem}
+  .proj-number{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:800;color:#ededeb;line-height:1;margin-bottom:-6px}
+  .proj-name{font-family:'Playfair Display',serif;font-weight:700;font-size:1.45rem;color:var(--dark);letter-spacing:-0.3px;margin-bottom:6px;line-height:1.25}
+  .proj-client{font-size:12px;font-weight:600;color:var(--red);margin-bottom:14px;display:flex;align-items:center;gap:8px;letter-spacing:0.3px;text-transform:uppercase}
+  .proj-client::before{content:'';display:inline-block;width:18px;height:1.5px;background:var(--red);border-radius:2px}
+  .proj-desc{font-size:14px;color:#6b7280;line-height:1.8;margin-bottom:1.4rem;font-weight:400}
+  .proj-highlights{list-style:none;margin-bottom:1.4rem;display:flex;flex-direction:column;gap:6px}
+  .proj-highlights li{font-size:13px;color:var(--mid);padding-left:16px;position:relative;line-height:1.65;font-weight:400}
+  .proj-highlights li::before{content:'→';position:absolute;left:0;color:var(--red);font-size:11px;top:2px}
+  .proj-stack{display:flex;flex-wrap:wrap;gap:6px}
+  .proj-tag{font-size:11px;font-weight:500;padding:4px 12px;border-radius:100px;background:#fdf2f2;color:var(--red);border:1px solid #f5c0bc;letter-spacing:0.2px}
+
+  @media(max-width:768px){
+    .hero{grid-template-columns:1fr;text-align:center;min-height:auto;padding:3rem 1.5rem}
+    .hero-visual{display:none}
+    .hero-stats{justify-content:center}
+    .hero-ctas{justify-content:center}
+    .contact-section{grid-template-columns:1fr;padding:2.5rem 1.5rem}
+    section{padding:3rem 1.5rem}
+    .proj-card,.proj-card:nth-child(even){grid-template-columns:1fr}
+    .proj-card:nth-child(even) .proj-visual,.proj-card:nth-child(even) .proj-body{order:unset}
+    .proj-visual{min-height:140px}
+  }
+</style>
+
+<nav>
+  <div class="nav-logo">BK<span>.</span></div>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#certs">Certs</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div>
+    <div class="hero-tag">Available for opportunities</div>
+    <h1 class="hero-name">Balakumar<br><span class="accent">Karunanithi</span></h1>
+    <p class="hero-title">Lead Full Stack Engineer &nbsp;·&nbsp; 10+ Years</p>
+    <p class="hero-desc">Architecting secure, scalable enterprise systems across Java, Spring Boot, Angular, React, and AWS. From microservices to cloud-native deployments — I build software that lasts.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">Get in touch</a>
+      <a href="#projects" class="btn-outline">View projects</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">10+</div><div class="stat-label">Years exp.</div></div>
+      <div><div class="stat-num">6</div><div class="stat-label">Companies</div></div>
+      <div><div class="stat-num">15+</div><div class="stat-label">Technologies</div></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="avatar-ring">
+      <div class="avatar-inner">BK</div>
+    </div>
+    <div class="float-badge badge-aws"><div class="badge-dot"></div>AWS Cloud Expert</div>
+    <div class="float-badge badge-java"><div class="badge-dot"></div>Java 17 Expert</div>
+	<div class="float-badge badge-angular"><div class="badge-dot"></div>Angular & React</div>
+  </div>
+</div>
+
+<section id="skills">
+  <div class="section-header fade-up">
+    <div class="section-label">Technical stack</div>
+    <h2 class="section-title">Core Skills</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card fade-up"><div class="skill-card-icon"><i class="bi bi-building"></i></div><div class="skill-card-title">Backend</div><div class="skill-tags"><span class="skill-tag">Java 17</span><span class="skill-tag">Spring Boot 3</span><span class="skill-tag">Spring Cloud</span><span class="skill-tag">Kafka</span><span class="skill-tag">Microservices</span><span class="skill-tag">JUnit 5</span><span class="skill-tag">Hibernate</span><span class="skill-tag">REST APIs</span><span class="skill-tag">Quartz</span><span class="skill-tag">RabbitMQ</span></div></div>
+    <div class="skill-card fade-up"><div class="skill-card-icon"><i class="bi bi-database"></i></div><div class="skill-card-title">Databases</div><div class="skill-tags"><span class="skill-tag">Oracle</span><span class="skill-tag">MongoDB</span><span class="skill-tag">PostgreSQL</span><span class="skill-tag">DynamoDB</span><span class="skill-tag">SQL Server</span></div></div>
+    <div class="skill-card fade-up"><div class="skill-card-icon"><i class="bi bi-display"></i></div><div class="skill-card-title">Frontend</div><div class="skill-tags"><span class="skill-tag">Angular 14</span><span class="skill-tag">React 18</span><span class="skill-tag">React Native</span><span class="skill-tag">TypeScript</span><span class="skill-tag">Zustand</span><span class="skill-tag">PrimeNG</span><span class="skill-tag">Angular Material</span></div></div>
+    <div class="skill-card fade-up"><div class="skill-card-icon"><i class="bi bi-cloud"></i></div><div class="skill-card-title">Cloud</div><div class="skill-tags"><span class="skill-tag">AWS Lambda</span><span class="skill-tag">EC2</span><span class="skill-tag">RDS</span><span class="skill-tag">S3</span><span class="skill-tag">ECS</span><span class="skill-tag">CloudFront</span><span class="skill-tag">ACM</span><span class="skill-tag">Elasticache</span><span class="skill-tag">CDK</span><span class="skill-tag">FCM</span></div></div>
+	<div class="skill-card fade-up"><div class="skill-card-icon"><i class="bi bi-gear"></i></div><div class="skill-card-title">CI/CD & Tools</div><div class="skill-tags"><span class="skill-tag">Jenkins</span><span class="skill-tag">Docker</span><span class="skill-tag">AppDynamics</span><span class="skill-tag">ELK</span><span class="skill-tag">Grafana</span></div></div>
+  </div>
+</section>
+
+<section id="projects" style="background:var(--light);border-radius:20px;padding:4rem 3rem;max-width:1200px;margin:0 auto 2rem">
+  <div class="section-header fade-up">
+    <div class="section-label">Work highlights</div>
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="projects-grid">
+    <div class="proj-card fade-up">
+      <div class="proj-visual" style="background:#fdf2f2"><div class="proj-visual-inner"><span class="proj-emoji">📈</span><div class="proj-domain">Capital Markets</div></div></div>
+      <div class="proj-body">
+        <div class="proj-number">01</div>
+        <div class="proj-name">Mutual Funds Processing Engine</div>
+        <div class="proj-client">Ionixx Technology · Client: DriveWealth · 2026–Present</div>
+        <p class="proj-desc">Backend processing system for securities settlement in capital markets. Handles mutual fund transaction lifecycles — from order initiation through NAV-based settlement — with real-time event streaming and audit trails.</p>
+        <ul class="proj-highlights"><li>Event-driven architecture via Apache Kafka for trade order processing</li><li>RESTful microservices for fund NAV updates and portfolio reconciliation</li><li>PostgreSQL schema designed for high-volume transactional workloads</li><li>AWS-hosted with Lambda for async settlement notifications</li></ul>
+        <div class="proj-stack"><span class="proj-tag">Java 17</span><span class="proj-tag">Spring Boot</span><span class="proj-tag">Kafka</span><span class="proj-tag">PostgreSQL</span><span class="proj-tag">AWS</span><span class="proj-tag">React</span></div>
+      </div>
+    </div>
+    <div class="proj-card fade-up">
+      <div class="proj-visual" style="background:#f2fdf6"><div class="proj-visual-inner"><span class="proj-emoji">🤝</span><div class="proj-domain">Contract Automation</div></div></div>
+      <div class="proj-body">
+        <div class="proj-number">02</div>
+        <div class="proj-name">SARA — Revenue Monitoring Platform</div>
+        <div class="proj-client">GAVS Technology · Client: Premier · 2024–2026</div>
+        <p class="proj-desc">End-to-end contract validation and adjudication system for payment workflows. Business analysts upload flat files; SARA orchestrates 6 parallel processing queues to evaluate, validate, and feed downstream services COMET and 8-Ball.</p>
+        <ul class="proj-highlights"><li>6-queue RabbitMQ pipeline for parallel contract evaluation</li><li>Pentaho ETL integration for file ingestion and DB population</li><li>Ag-Grid powered Angular dashboard with real-time adjudication status</li><li>Downstream data feed contracts to COMET and 8-Ball services</li></ul>
+        <div class="proj-stack"><span class="proj-tag">Java 17</span><span class="proj-tag">Spring Boot</span><span class="proj-tag">RabbitMQ</span><span class="proj-tag">Angular 14</span><span class="proj-tag">SQL Server</span><span class="proj-tag">Ag-Grid</span></div>
+      </div>
+    </div>
+    <div class="proj-card fade-up">
+      <div class="proj-visual" style="background:#f2f5fd"><div class="proj-visual-inner"><span class="proj-emoji">🏦</span><div class="proj-domain">Institutional Banking</div></div></div>
+      <div class="proj-body">
+        <div class="proj-number">03</div>
+        <div class="proj-name">BNYM Institutional Accounting Services</div>
+        <div class="proj-client">Altimetrik · Client: BNY Mellon · 2022–2024</div>
+        <p class="proj-desc">Security reference APIs, vulnerability remediation, and Java 17 migration across institutional accounting microservices. Built AWS Lambda reporting pipelines and a PVT Admin blacklist service for directory management.</p>
+        <ul class="proj-highlights"><li>Java 8 → 17 migration across multiple production microservices</li><li>ZFM plugin rule upload and validation engine in Angular</li><li>AWS Lambda for automated S3 reporting uploads</li><li>Batch Admin Service for prioritized file consolidation</li></ul>
+        <div class="proj-stack"><span class="proj-tag">Java 17</span><span class="proj-tag">Spring Boot</span><span class="proj-tag">AWS Lambda</span><span class="proj-tag">Angular 14</span><span class="proj-tag">Oracle</span><span class="proj-tag">MongoDB</span><span class="proj-tag">Docker</span></div>
+      </div>
+    </div>
+    <div class="proj-card fade-up">
+      <div class="proj-visual" style="background:#fdfaf2"><div class="proj-visual-inner"><span class="proj-emoji">🧾</span><div class="proj-domain">Billing & Orders</div></div></div>
+      <div class="proj-body">
+        <div class="proj-number">04</div>
+        <div class="proj-name">BillUI — Order & Asset Billing Platform</div>
+        <div class="proj-client">Nityo Infotech · Client: Equinix · 2020–2022</div>
+        <p class="proj-desc">Web application for business analysts to manage the full order-to-billing lifecycle — purchase orders, sales orders, and asset termination across regions. AWS-hosted with auto-scaling load balancing.</p>
+        <ul class="proj-highlights"><li>Purchase & sales order management with region-wise asset billing</li><li>AWS EC2 with ELB for auto-scaling under peak load</li><li>S3-backed document storage for billing agreements</li><li>PrimeNG-based Angular UI for analyst workflows</li></ul>
+        <div class="proj-stack"><span class="proj-tag">Java 8</span><span class="proj-tag">Spring Boot</span><span class="proj-tag">AWS EC2</span><span class="proj-tag">ELB</span><span class="proj-tag">S3</span><span class="proj-tag">Angular 8</span><span class="proj-tag">PrimeNG</span></div>
+      </div>
+    </div>
+    <div class="proj-card fade-up">
+      <div class="proj-visual" style="background:#f2fdf8"><div class="proj-visual-inner"><span class="proj-emoji">💳</span><div class="proj-domain">Fintech · Payments</div></div></div>
+      <div class="proj-body">
+        <div class="proj-number">05</div>
+        <div class="proj-name">e-Wallet — Digital Wallet Service</div>
+        <div class="proj-client">Cognizant · Client: Discover - US Online Bank · 2019–2020</div>
+        <p class="proj-desc">Bank-issued digital wallet enabling US customers to add and manage Discover merchant cards. Features a real-time risk engine and OTP-based customer service portal for high-risk card verification.</p>
+        <ul class="proj-highlights"><li>Microservices for card validation across Discover merchant network</li><li>Risk scoring engine based on multi-attribute card analysis</li><li>OTP verification portal for flagged risk cards</li><li>PCF-hosted deployment with Jenkins CI/CD pipeline</li></ul>
+        <div class="proj-stack"><span class="proj-tag">Java 8</span><span class="proj-tag">Spring Boot</span><span class="proj-tag">Microservices</span><span class="proj-tag">Oracle</span><span class="proj-tag">Angular 8</span><span class="proj-tag">PCF</span><span class="proj-tag">Docker</span></div>
+      </div>
+    </div>
+    <div class="proj-card fade-up">
+      <div class="proj-visual" style="background:#f8f2fd"><div class="proj-visual-inner"><span class="proj-emoji">🔗</span><div class="proj-domain">Data Integration · MDM</div></div></div>
+      <div class="proj-body">
+        <div class="proj-number">06</div>
+        <div class="proj-name">appConnect & appMDM — Data Platform</div>
+        <div class="proj-client">Chain-sys India · 2015–2019</div>
+        <p class="proj-desc">Two flagship products: appConnect migrates data across Oracle, Salesforce, and SAP. appMDM provides master data management with cleansing, enrichment, and consolidation ensuring consistent data across the enterprise.</p>
+        <ul class="proj-highlights"><li>Multi-instance connectors for Oracle, Salesforce, and SAP data migration</li><li>User-configurable validation and filtering rules per object type</li><li>MDM data engine: cleansing, enrichment, and consolidation pipelines</li><li>MongoDB for flexible document-based master data storage</li></ul>
+        <div class="proj-stack"><span class="proj-tag">Java</span><span class="proj-tag">Spring</span><span class="proj-tag">Oracle</span><span class="proj-tag">MongoDB</span><span class="proj-tag">Angular</span><span class="proj-tag">jQuery</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" style="max-width:1200px;margin:0 auto;padding:4rem 2.5rem">
+  <div class="section-header fade-up">
+    <div class="section-label">Career journey</div>
+    <h2 class="section-title">Experience</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="timeline">
+    <div class="exp-item fade-up"><div class="exp-header"><div><div class="exp-role">Lead Engineer</div><div class="exp-company">Ionixx Technology, Chennai</div></div><span class="exp-date">Jan 2026 – Present</span></div><p class="exp-desc">Capital markets project — mutual funds backend processing for securities settlement and reporting.</p><div class="tech-stack"><span class="tech-tag">Java 17</span><span class="tech-tag">Spring Boot</span><span class="tech-tag">AWS</span><span class="tech-tag">Kafka</span><span class="tech-tag">Postgres</span></div></div>
+    <div class="exp-item fade-up"><div class="exp-header"><div><div class="exp-role">Lead Engineer</div><div class="exp-company">GAVS Technology, Chennai</div></div><span class="exp-date">Sep 2024 – Jan 2026</span></div><p class="exp-desc">Built SARA — automated contract validation and adjudication platform with 6 concurrent processing queues feeding downstream services.</p><div class="tech-stack"><span class="tech-tag">Java 17</span><span class="tech-tag">Spring Boot</span><span class="tech-tag">RabbitMQ</span><span class="tech-tag">Angular 14</span><span class="tech-tag">SQL Server</span><span class="tech-tag">Azure DevOps</span></div></div>
+    <div class="exp-item fade-up"><div class="exp-header"><div><div class="exp-role">Lead Full Stack Engineer</div><div class="exp-company">Altimetrik India Pvt Ltd, Chennai</div></div><span class="exp-date">Jul 2022 – Sep 2024</span></div><p class="exp-desc">Client: BNYM — Vulnerability remediation, Java 17 migration, AWS Lambda reporting pipelines, and institutional accounting service enhancements.</p><div class="tech-stack"><span class="tech-tag">Java 8/11/17</span><span class="tech-tag">Spring Boot</span><span class="tech-tag">AWS Lambda</span><span class="tech-tag">Angular 14</span><span class="tech-tag">Oracle</span><span class="tech-tag">MongoDB</span><span class="tech-tag">Docker</span></div></div>
+    <div class="exp-item fade-up"><div class="exp-header"><div><div class="exp-role">Full Stack Developer</div><div class="exp-company">Nityo Infotech, Chennai</div></div><span class="exp-date">Jul 2020 – Jul 2022</span></div><p class="exp-desc">Developed BillUI — web app for purchase orders, sales orders, and asset billing with AWS EC2/ELB load balancing.</p><div class="tech-stack"><span class="tech-tag">Java 8</span><span class="tech-tag">Spring Boot</span><span class="tech-tag">AWS EC2</span><span class="tech-tag">ELB</span><span class="tech-tag">Angular 8</span><span class="tech-tag">S3</span></div></div>
+    <div class="exp-item fade-up"><div class="exp-header"><div><div class="exp-role">Associate</div><div class="exp-company">Cognizant Technology Solutions, Chennai</div></div><span class="exp-date">Mar 2019 – Jun 2020</span></div><p class="exp-desc">e-Wallet service for US banking — card validation microservices, risk calculation engine, and OTP-based customer portal.</p><div class="tech-stack"><span class="tech-tag">Java 8</span><span class="tech-tag">Spring Boot</span><span class="tech-tag">PCF</span><span class="tech-tag">Angular 8</span><span class="tech-tag">Oracle</span><span class="tech-tag">Docker</span></div></div>
+    <div class="exp-item fade-up"><div class="exp-header"><div><div class="exp-role">Software Analyst</div><div class="exp-company">Chain-sys India Pvt Ltd, Chennai</div></div><span class="exp-date">May 2015 – Mar 2019</span></div><p class="exp-desc">Built appConnect (multi-instance data migration) and appMDM (master data management with cleansing, enrichment, consolidation engine).</p><div class="tech-stack"><span class="tech-tag">Java 8</span><span class="tech-tag">Spring</span><span class="tech-tag">Oracle</span><span class="tech-tag">MongoDB</span><span class="tech-tag">Angular 5</span><span class="tech-tag">jQuery</span></div></div>
+  </div>
+</section>
+
+<section id="certs" style="max-width:1200px;margin:0 auto;padding:0 2.5rem 4rem">
+  <div class="section-header fade-up">
+    <div class="section-label">Learning & growth</div>
+    <h2 class="section-title">Certifications</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="cert-grid">
+    <div class="cert-card fade-up"><div class="cert-icon">🏅</div><div><div class="cert-name">Oracle Certified Foundations Associate</div><div class="cert-issuer">Java · Oracle</div></div></div>
+    <div class="cert-card fade-up"><div class="cert-icon">🎓</div><div><div class="cert-name">Master Microservices with Spring Boot & Cloud</div><div class="cert-issuer">Udemy</div></div></div>
+    <div class="cert-card fade-up"><div class="cert-icon">🧪</div><div><div class="cert-name">Spring Boot with Unit & Integration Testing</div><div class="cert-issuer">Udemy</div></div></div>
+  </div>
+</section>
+
+<section id="contact" style="max-width:1200px;margin:0 auto;padding:0 2.5rem 5rem">
+  <div class="contact-section fade-up">
+    <div>
+      <div class="contact-headline">Let's build<br>something <span>great.</span></div>
+      <p class="contact-sub">Open to <u>freelance projects & supports</u>, full-stack, backend, or lead engineering roles. Chennai-based, with experience across fintech, banking, capital markets, and enterprise SaaS.</p>
+    </div>
+    <div class="contact-items">
+      <a class="contact-item" href="tel:7338925992"><div class="contact-item-icon"><i class="bi bi-telephone"></i></div><div><div class="contact-item-label">Phone</div><div class="contact-item-value">+91 73389 25992</div></div></a>
+      <a class="contact-item" href="mailto:balakumareee92@gmail.com"><div class="contact-item-icon"><i class="bi bi-envelope"></i></div><div><div class="contact-item-label">Email</div><div class="contact-item-value">balakumareee92@gmail.com</div></div></a>
+      <a class="contact-item" href="https://www.linkedin.com/in/balakumar-karunanithi-93733596/" target="_blank"><div class="contact-item-icon"><i class="bi bi-linkedin"></i></div><div><div class="contact-item-label">LinkedIn</div><div class="contact-item-value">balakumar-karunanithi</div></div></a>
+      <a class="contact-item" href="#"><div class="contact-item-icon"><i class="bi bi-geo-alt"></i></div><div><div class="contact-item-label">Location</div><div class="contact-item-value">Chennai, Tamil Nadu</div></div></a>
+    </div>
+  </div>
+</section>
+
+<footer>Balakumar Karunanithi &nbsp;·&nbsp; Lead Full Stack Engineer &nbsp;·&nbsp; Chennai, Tamil Nadu</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible') });
+}, {threshold: 0.08});
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</html>
